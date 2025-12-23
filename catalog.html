@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВелоВселенная - Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo"><a href="index.html">ВелоВселенная</a> </div>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <div class="cart-icon" id="cartIcon"> 🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </ul>
+    </nav>
+
+    </nav>
+</header>
+<!-- Модальное окно корзины -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-modal-content">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Ваша корзина</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Товары будут добавляться динамически -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Ваша корзина пуста</p>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Товары:</span>
+                <span id="subtotal">0 ₽</span>
+            </div>
+            <div class="summary-row">
+                <span>Доставка:</span>
+                <span id="shipping">Бесплатно</span>
+            </div>
+            <div class="summary-row total">
+                <span>Итого:</span>
+                <span id="total">0 ₽</span>
+            </div>
+
+            <div class="cart-buttons">
+                <button class="btn continue-shopping" id="continueShopping">Продолжить покупки</button>
+                <button class="btn checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+</div>
+<main>
+    <h1>Наш каталог велосипедов</h1>
+    <div class="catalog">
+        <div class="bike-card" data-id="1" data-name="Горный велосипед" data-price="25000">
+            <img src="stingerelem29.jpeg" alt="Горный велосипед">
+            <h3>Горный велосипед</h3>
+            <p class="price">25 000 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'mountain.html';" class="about-btn">Подробнее</button>
+        </div>
+
+        <div class="bike-card" data-id="2" data-name="Городской велосипед" data-price="12000">
+            <img src="navigatorurban.webp" alt="Городской велосипед">
+            <h3>Городской велосипед</h3>
+            <p class="price">12 000 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'gorod.html';" class="about-btn">Подробнее</button>
+        </div>
+
+        <div class="bike-card" data-id="3" data-name="Электровелосипед" data-price="99900">
+            <img src="xiaomihimoc26.webp" alt="Электровелосипед">
+            <h3>Электровелосипед</h3>
+            <p class="price">99 900 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'elektro.html';" class="about-btn">Подробнее</button>
+        </div>
+
+        <div class="bike-card" data-id="4" data-name="Шоссейный велосипед" data-price="110000">
+            <img src="merida.webp" alt="Шоссейный велосипед">
+            <h3>Шоссейный велосипед</h3>
+            <p class="price">110 000 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'shossey.html';" class="about-btn">Подробнее</button>
+        </div>
+
+        <div class="bike-card" data-id="5" data-name="Детский велосипед" data-price="8000">
+            <img src="forwardkid.webp" alt="Детский велосипед">
+            <h3>Детский велосипед</h3>
+            <p class="price">8 000 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'kids.html';" class="about-btn">Подробнее</button>
+        </div>
+
+        <div class="bike-card" data-id="6" data-name="Складной велосипед" data-price="38900">
+            <img src="shulzeasy.jpg" alt="Складной велосипед">
+            <h3>Складной велосипед</h3>
+            <p class="price">38900 руб.</p>
+            <button class="buy-btn">Добавить в корзину</button>
+            <button onclick="window.location.href = 'skladnoy.html';" class="about-btn">Подробнее</button>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ВелоВселенная</h3>
+                <p>Мы предлагаем лучшие велосипеды для всех видов активного отдыха.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Категории</h3>
+                <ul>
+                    <li><a href="#">Горные велосипеды</a></li>
+                    <li><a href="#">Шоссейные велосипеды</a></li>
+                    <li><a href="#">Городские велосипеды</a></li>
+                    <li><a href="#">Электровелосипеды</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <ul>
+                    <li>Телефон: +7 (908) 133-74-44</li>
+                    <li>Email: info@bikeshop.ru</li>
+                    <li>Адрес: г. Воронеж, ул. Велосипедная, д. 10</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 ВелоВселенная. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.querySelectorAll('.buy-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            alert('Товар добавлен в корзину!');
+        });
+    });
+</script>
+<script src="cart.js"></script>
+</body>
+</html>

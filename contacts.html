@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ВелоВселенная - Контакты</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=3522a1a7-d39f-49d7-8929-d1dc7e25c740&lang=ru_RU" type="text/javascript"></script>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo"><a href="index.html">ВелоВселенная</a> </div>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+            <div class="cart-icon" id="cartIcon"> 🛒 <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </ul>
+    </nav>
+</header>
+<!-- Модальное окно корзины -->
+<div class="cart-modal" id="cartModal">
+    <div class="cart-modal-content">
+        <div class="cart-header">
+            <h2><i class="fas fa-shopping-cart"></i> Ваша корзина</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            <!-- Товары будут добавляться динамически -->
+            <div class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>Ваша корзина пуста</p>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <div class="summary-row">
+                <span>Товары:</span>
+                <span id="subtotal">0 ₽</span>
+            </div>
+            <div class="summary-row">
+                <span>Доставка:</span>
+                <span id="shipping">Бесплатно</span>
+            </div>
+            <div class="summary-row total">
+                <span>Итого:</span>
+                <span id="total">0 ₽</span>
+            </div>
+
+            <div class="cart-buttons">
+                <button class="btn continue-shopping" id="continueShopping">Продолжить покупки</button>
+                <button class="btn checkout-btn">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+</div>
+<main>
+    <h1>Наши контакты</h1>
+
+    <div class="contacts">
+        <div class="contact-info">
+            <h3>📞 Телефон</h3>
+            <p>+7 (908) 133-74-44</p>
+
+            <h3>📧 Email</h3>
+            <p>velovselennaya@info.ru</p>
+
+            <h3>📍 Адрес</h3>
+            <p>г. Воронеж, ул. Велосипедная, д. 10</p>
+
+            <h3>🕒 Время работы</h3>
+            <p>Пн-Пт: 9:00-20:00<br>Сб-Вс: 10:00-18:00</p>
+        </div>
+
+        <div class="map-container">
+            <!-- Контейнер для карты -->
+            <div id="map"></div>
+
+            <div class="map-controls">
+                <button id="find-me">Показать мое местоположение</button>
+                <button id="reset-map">Сбросить карту</button>
+            </div>
+
+            <div class="store-info">
+                <p>📍 Магазин отмечен красным маркером</p>
+                <p>🚗 Парковка для клиентов — синяя зона</p>
+                <p>🚇 Ближайшая остановка — Улица Красных Зорь (5 минут пешком)</p>
+            </div>
+        </div>
+
+        <div class="contact-form">
+            <h3>Напишите нам</h3>
+            <form id="contactForm">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="email" placeholder="Ваш email" required>
+                <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+</main>
+<div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+        <div class="cart-header">
+            <h2>Ваша корзина</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Товары в корзине будут добавлены через JavaScript -->
+        </div>
+        <div class="cart-total">
+            Итого: <span id="cartTotal">0</span> руб.
+        </div>
+        <button class="checkout-btn">Оформить заказ</button>
+    </div>
+</div>
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ВелоВселенная</h3>
+                <p>Мы предлагаем лучшие велосипеды для всех видов активного отдыха.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Категории</h3>
+                <ul>
+                    <li><a href="#">Горные велосипеды</a></li>
+                    <li><a href="#">Шоссейные велосипеды</a></li>
+                    <li><a href="#">Городские велосипеды</a></li>
+                    <li><a href="#">Электровелосипеды</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <ul>
+                    <li>Телефон: +7 (908) 133-74-44</li>
+                    <li>Email: info@bikeshop.ru</li>
+                    <li>Адрес: г. Воронеж, ул. Велосипедная, д. 10</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 ВелоВселенная. Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Сообщение отправлено! Мы свяжемся с вами в ближайшее время.');
+        this.reset();
+    });
+    // Инициализация карты после загрузки API
+    ymaps.ready(init);
+
+    function init() {
+        // Координаты нашего магазина (Воронеж, ул. Велосипедная, 10)
+        var shopLocation = [51.6732918075976, 39.16458133319781];
+
+        // Создаем карту
+        var myMap = new ymaps.Map("map", {
+            center: shopLocation,
+            zoom: 15,
+            controls: ['zoomControl', 'typeSelector', 'fullscreenControl']
+        });
+
+        // Создаем метку для магазина
+        var myPlacemark = new ymaps.Placemark(shopLocation, {
+            balloonContentHeader: 'Магазин велосипедов "ВелоВселенная"',
+            balloonContentBody: '<strong>Адрес:</strong> г. Воронеж, ул. Велосипедная, д. 10<br>' +
+                    '<strong>Телефон:</strong> +7 (495) 123-45-67<br>' +
+                    '<strong>Время работы:</strong> Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00',
+            hintContent: 'Магазин велосипедов'
+        }, {
+            // Опции метки
+            iconLayout: 'default#image',
+            iconImageHref: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+            iconImageSize: [40, 40],
+            iconImageOffset: [-20, -40]
+        });
+
+        // Добавляем метку на карту
+        myMap.geoObjects.add(myPlacemark);
+
+        // Добавляем область парковки (полигон)
+        var parkingCoords = [
+            [51.67372093043562, 39.16397100301539],
+            [51.673785800732624, 39.16413729997871],
+            [51.67371926709343, 39.16426604601482],
+            [51.673646079977445, 39.16410511346968]
+        ];
+
+        var parkingPolygon = new ymaps.Polygon([parkingCoords], {}, {
+            fillColor: '#4285F4',
+            strokeColor: '#4285F4',
+            strokeOpacity: 0.8,
+            strokeWidth: 2,
+            fillOpacity: 0.3
+        });
+
+        // Добавляем полигон парковки на карту
+        myMap.geoObjects.add(parkingPolygon);
+
+        // Добавляем подпись к парковке
+        var parkingLabel = new ymaps.Placemark([55.7560, 37.6168], {
+            balloonContent: 'Бесплатная парковка для клиентов',
+            hintContent: 'Парковка'
+        }, {
+            preset: 'islands#blueStretchyIcon',
+            iconColor: '#4285F4'
+        });
+
+        myMap.geoObjects.add(parkingLabel);
+
+        // Обработчик кнопки "Показать мое местоположение"
+        document.getElementById('find-me').addEventListener('click', function() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    var userLocation = [position.coords.latitude, position.coords.longitude];
+
+                    // Добавляем метку пользователя
+                    var userPlacemark = new ymaps.Placemark(userLocation, {
+                        balloonContent: 'Вы здесь',
+                        hintContent: 'Ваше местоположение'
+                    }, {
+                        preset: 'islands#circleIcon',
+                        iconColor: '#ff0000'
+                    });
+
+                    myMap.geoObjects.add(userPlacemark);
+
+                    // Центрируем карту на пользователе
+                    myMap.setCenter(userLocation, 14);
+
+                    // Показываем маршрут от пользователя до магазина
+                    showRoute(userLocation, shopLocation, myMap);
+                }, function() {
+                    alert('Не удалось определить ваше местоположение');
+                });
+            } else {
+                alert('Ваш браузер не поддерживает геолокацию');
+            }
+        });
+
+        // Обработчик кнопки "Сбросить карту"
+        document.getElementById('reset-map').addEventListener('click', function() {
+            myMap.setCenter(shopLocation, 15);
+
+            // Удаляем все метки кроме метки магазина
+            myMap.geoObjects.each(function(geoObject) {
+                if (geoObject !== myPlacemark && geoObject !== parkingPolygon && geoObject !== parkingLabel) {
+                    myMap.geoObjects.remove(geoObject);
+                }
+            });
+        });
+
+        // Открываем метку при клике на метку магазина
+        myPlacemark.balloon.open();
+    }
+
+    // Функция для построения маршрута
+    function showRoute(startPoint, endPoint, map) {
+        // Создаем мультимаршрут
+        var multiRoute = new ymaps.multiRouter.MultiRoute({
+            referencePoints: [
+                startPoint,
+                endPoint
+            ],
+            params: {
+                routingMode: 'pedestrian'  // Пешеходный маршрут
+            }
+        }, {
+            boundsAutoApply: true,  // Автоматически подгонять карту под маршрут
+            routeActiveStrokeWidth: 6,
+            routeActiveStrokeColor: '#2c7a4a'
+        });
+
+        // Добавляем маршрут на карту
+        map.geoObjects.add(multiRoute);
+    }
+</script>
+<script src="cart.js"></script>
+</body>
+</html>
